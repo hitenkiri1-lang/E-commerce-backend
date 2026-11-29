@@ -11,7 +11,7 @@ class ProductCartController extends Controller
 {
     public function AddToCart(Request $request)
     {
-        $email = $request->input('email');
+        $email = $request->user()->email;
         $size = $request->input('size');
         $color = $request->input('color');
         $quantity = $request->input('quantity');

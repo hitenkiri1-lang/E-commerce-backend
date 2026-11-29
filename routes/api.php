@@ -84,4 +84,4 @@ Route::get('/similar/{subcategory}',[ProductListController::class,'SimilarProduc
 Route::get('/reviewlist/{id}',[ReviewController::class,'ReviewList']);
 
 //product cart route
-Route::post('/addtocart/{id}',[ProductCartController::class,'AddToCart']);
+Route::post('/addtocart',[ProductCartController::class,'AddToCart'])->middleware('auth:api');
