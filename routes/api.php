@@ -94,5 +94,8 @@ Route::get('/cartcount/{product_code}',[ProductCartController::class,'CartCount'
 //favourite route
 Route::get('/favourite/{product_code}',[FavouriteController::class,'AddFavourite'])->middleware('auth:api');
 
-//favourite route
+//favourite add route
 Route::get('/favouritelist/{email}',[FavouriteController::class,'FavouriteList']);
+
+//favourite remove route
+Route::get('/favouriteremove/{product_code}/{email}',[FavouriteController::class,'FavouriteRemove']);
