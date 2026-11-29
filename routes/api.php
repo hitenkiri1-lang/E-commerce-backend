@@ -12,6 +12,7 @@ use App\Http\Controllers\Admin\ProductDetailsController;
 use App\Http\Controllers\Admin\NotificationController;
 use App\Http\Controllers\Admin\ReviewController;
 use App\Http\Controllers\Admin\ProductCartController;
+use App\Http\Controllers\Admin\FavouriteController;
 
 
 // User login controllers
@@ -85,3 +86,13 @@ Route::get('/reviewlist/{id}',[ReviewController::class,'ReviewList']);
 
 //product cart route
 Route::post('/addtocart',[ProductCartController::class,'AddToCart'])->middleware('auth:api');
+
+//cart count route
+Route::get('/cartcount/{product_code}',[ProductCartController::class,'CartCount']);
+
+
+//favourite route
+Route::get('/favourite/{product_code}',[FavouriteController::class,'AddFavourite'])->middleware('auth:api');
+
+//favourite route
+Route::get('/favouritelist/{email}',[FavouriteController::class,'FavouriteList']);

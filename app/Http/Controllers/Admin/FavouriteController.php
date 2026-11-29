@@ -1,0 +1,35 @@
+<?php
+
+namespace App\Http\Controllers\Admin;
+
+use App\Http\Controllers\Controller;
+use Illuminate\Http\Request;
+use App\Models\Favourites;
+use App\Models\ProductList;
+
+class FavouriteController extends Controller
+{
+    public function AddFavourite(Request $request)
+    {
+        $product_code = $request->product_code;
+        $email = $request->user()->email;
+
+        $productDetails = ProductList::where('product_code',$product_code)->get();
+
+        $result = Favourites::insert([
+            'product_name' =>$productDetails[0]['title'],
+            'image' => $productDetails[0]['image'],
+            'product_code' => $product_code,
+            'email' => $email,
+        ]);
+
+        return $result;
+    }
+
+    public function FavouriteList(Request $request)
+    {
+        $email = $request->email;
+        $result = Favourites::where('email',$email)->get();
+        return $result;
+    }
+}
