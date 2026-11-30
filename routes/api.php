@@ -99,3 +99,6 @@ Route::get('/favouritelist/{email}',[FavouriteController::class,'FavouriteList']
 
 //favourite remove route
 Route::get('/favouriteremove/{product_code}/{email}',[FavouriteController::class,'FavouriteRemove']);
+
+//cart list route
+Route::get('/cartlist/{email}',[ProductCartController::class,'CartList']);
