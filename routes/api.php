@@ -103,3 +103,14 @@ Route::get('/favouriteremove/{product_code}/{email}',[FavouriteController::class
 //cart list route
 Route::get('/cartlist/{email}',[ProductCartController::class,'CartList']);
 
+//cart list route
+Route::get('/removecartlist/{id}',[ProductCartController::class,'RemoveCartList']);
+
+//cart list route
+Route::get('/cartitemplus/{id}/{quantity}/{price}',[ProductCartController::class,'CartItemPlus']);
+
+//cart list route
+Route::get('/cartitemminus/{id}/{quantity}/{price}',[ProductCartController::class,'CartItemMinus']);
+
+
+
