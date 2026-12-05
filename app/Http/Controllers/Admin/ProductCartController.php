@@ -183,4 +183,11 @@ public function CartItemMinus(Request $request)
         }
         return $CartInsertDeleteResult;
     }
+
+    public function OrderListByUser(Request $request)
+    {
+        $email = $request->email;
+        $result = CartOrder::where('email', $email)->orderBy('id', 'DESC')->get();
+        return $result;
+    }
 }

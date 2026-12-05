@@ -81,8 +81,7 @@ Route::get('/search/{key}',[ProductListController::class,'ProductBySearch']);
 //similar product route
 Route::get('/similar/{subcategory}',[ProductListController::class,'SimilarProduct']);
 
-//review product route
-Route::get('/reviewlist/{id}',[ReviewController::class,'ReviewList']);
+
 
 //product cart route
 Route::post('/addtocart',[ProductCartController::class,'AddToCart'])->middleware('auth:api');
@@ -115,5 +114,11 @@ Route::get('/cartitemminus/{id}/{quantity}/{price}',[ProductCartController::clas
 //cart order route
 Route::post('/cartorder',[ProductCartController::class,'CartOrder']);
 
+Route::get('/orderlistbyuser/{email}',[ProductCartController::class,'OrderListByUser']);
 
+//post product route
+Route::post('/postreview',[ReviewController::class,'PostReview']);
+
+//review product route
+Route::get('/reviewlist/{product_code}',[ReviewController::class,'ReviewList']);
 
