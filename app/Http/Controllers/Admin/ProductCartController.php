@@ -6,6 +6,7 @@ use App\Http\Controllers\Controller;
 use Illuminate\Http\Request;
 use App\Models\ProductCart;
 use App\Models\ProductList;
+use App\Models\CartOrder;
 
 class ProductCartController extends Controller
 {
@@ -24,8 +25,7 @@ class ProductCartController extends Controller
         if ($special_price == "na") {
             $total_price = $price * $quantity;
             $unit_price = $price;
-        } 
-        else {
+        } else {
             $total_price = $special_price * $quantity;
             $unit_price = $special_price;
         }
@@ -35,8 +35,8 @@ class ProductCartController extends Controller
             'image' => $productDetails[0]['image'],
             'product_name' => $productDetails[0]['title'],
             'product_code' => $productDetails[0]['product_code'],
-            'size' => "Size: ".$size,
-            'color' => "Color:".$color,
+            'size' => "Size: " . $size,
+            'color' => "Color:" . $color,
             'quantity' => $quantity,
             'unit_price' => $unit_price,
             'total_price' => $total_price,
@@ -56,48 +56,131 @@ class ProductCartController extends Controller
     public function CartList(Request $request)
     {
         $email = $request->email;
-        $result = ProductCart::where('email',$email)->get();
+        $result = ProductCart::where('email', $email)->get();
         return $result;
     }
 
     public function RemoveCartList(Request $request)
     {
         $id = $request->id;
-        $result = ProductCart::where('id',$id)->delete();
+        $result = ProductCart::where('id', $id)->delete();
         return $result;
     }
+
+    // public function CartItemPlus(Request $request)
+    // {
+    //     $id = $request->id;
+    //     $quantity = $request->quantity;
+    //     $price = $request->price;
+
+    //     $newQuantity = $quantity + 1;
+    //     $total_price = $newQuantity * $price;
+
+    //     $result = ProductCart::where('id', $id)->update([
+    //         'quantity' => $newQuantity,
+    //         'total_price' => $total_price
+    //     ]);
+
+    //     return $result;
+    // }
+
+    // public function CartItemMinus(Request $request)
+    // {
+    //     $id = $request->id;
+    //     $quantity = $request->quantity;
+    //     $price = $request->price;
+
+    //     $newQuantity = $quantity - 1;
+    //     $total_price = $newQuantity * $price;
+
+    //     $result = ProductCart::where('id', $id)->update([
+    //         'quantity' => $newQuantity,
+    //         'total_price' => $total_price
+    //     ]);
+
+    //     return $result;
+    // }
 
     public function CartItemPlus(Request $request)
-    {
-        $id = $request->id;
-        $quantity = $request->quantity;
-        $price = $request->price;
+{
+    $item = ProductCart::find($request->id);
 
-        $newQuantity = $quantity + 1;
-        $total_price = $newQuantity * $price;
-
-        $result = ProductCart::where('id',$id)->update([
-            'quantity' => $newQuantity,
-            'total_price' => $total_price
-        ]);
-
-        return $result;
+    if (!$item) {
+        return 0;
     }
 
-    public function CartItemMinus(Request $request)
+    $item->quantity = $item->quantity + 1;
+    $item->total_price = $item->quantity * $item->unit_price;
+    $item->save();
+
+    return $item;
+}
+
+public function CartItemMinus(Request $request)
+{
+    $item = ProductCart::find($request->id);
+
+    if (!$item || $item->quantity <= 1) {
+        return 0;
+    }
+
+    $item->quantity = $item->quantity - 1;
+    $item->total_price = $item->quantity * $item->unit_price;
+    $item->save();
+
+    return $item;
+}
+
+    public function CartOrder(Request $request)
     {
-        $id = $request->id;
-        $quantity = $request->quantity;
-        $price = $request->price;
+        $city = $request->input('city');
+        $paymentMethod = $request->input('payment_method');
+        $yourName = $request->input('name');
+        $email = $request->input('email');
+        $DeliveryAddress = $request->input('delivery_address');
+        $invoice_no = $request->input('invoice_no');
+        $DeliveryCharge = $request->input('delivery_charge');
 
-        $newQuantity = $quantity - 1;
-        $total_price = $newQuantity * $price;
+        date_default_timezone_set('Asia/Kolkata');
+        $request_time = date('h:i:s A');
+        $request_date = date('d-m-Y');
 
-        $result = ProductCart::where('id',$id)->update([
-            'quantity' => $newQuantity,
-            'total_price' => $total_price
-        ]);
+        $CartList = ProductCart::where('email', $email)->get();
 
-        return $result;
+        foreach ($CartList as $CartListitem) {
+            $CartInsertDeleteResult = "";
+
+            $resultInsert = CartOrder::insert([
+                'invoice_no' => "Easy" . $invoice_no,
+                'product_name' => $CartListitem['product_name'],
+                'product_code' => $CartListitem['product_code'],
+                'size' => $CartListitem['size'],
+                'color' => $CartListitem['color'],
+                'quantity' => $CartListitem['quantity'],
+                'unit_price' => $CartListitem['unit_price'],
+                'total_price' => $CartListitem['total_price'],
+                'email' => $CartListitem['email'],
+                'name' => $yourName,
+                'payment_method' => $paymentMethod,
+                'delivery_address' => $DeliveryAddress,
+                'city' => $city,
+                'delivery_charge' => $DeliveryCharge,
+                'order_date' => $request_date,
+                'order_time' => $request_time,
+                'order_status' => "Pending",
+
+            ]);
+
+            if ($resultInsert == 1) {
+                $resultDelete = ProductCart::where('id', $CartListitem['id'])->delete();
+                if ($resultDelete == 1) {
+                    $CartInsertDeleteResult = 1;
+                } else {
+                    $CartInsertDeleteResult = 0;
+                }
+            }
+
+        }
+        return $CartInsertDeleteResult;
     }
 }

@@ -112,5 +112,8 @@ Route::get('/cartitemplus/{id}/{quantity}/{price}',[ProductCartController::class
 //cart list route
 Route::get('/cartitemminus/{id}/{quantity}/{price}',[ProductCartController::class,'CartItemMinus']);
 
+//cart order route
+Route::post('/cartorder',[ProductCartController::class,'CartOrder']);
+
 
 
