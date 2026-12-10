@@ -24,11 +24,12 @@ class CategoryController extends Controller
             ];
             array_push($categoryDetailsArray,$item);
         }
-
-
-
-
-
         return $categoryDetailsArray;
+    }
+
+    public function GetAllCategory()
+    {
+        $category = Category::latest()->get();
+        return view('backend.category.category_view', compact('category'));
     }
 }

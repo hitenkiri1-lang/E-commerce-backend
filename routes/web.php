@@ -2,6 +2,7 @@
 
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\AdminController;
+use App\Http\Controllers\Admin\CategoryController;
 
 Route::get('/', function () {
     return view('welcome');
@@ -25,4 +26,9 @@ Route::prefix('admin')->group(function(){
     Route::post('/user/profile/store',[AdminController::class,'UserProfileStore'])->name('user.profile.store');
     Route::get('/change/password',[AdminController::class,'ChangePassword'])->name('change.password');
     Route::post('/change/password/update',[AdminController::class,'ChangePasswordUpdate'])->name('change.password.update');
+});
+
+Route::prefix('category')->group(function(){
+    Route::get('/all',[CategoryController::class,'GetAllCategory'])->name('all.category');
+    Route::get('/add',[CategoryController::class,'AddCategory'])->name('add.category');
 });
