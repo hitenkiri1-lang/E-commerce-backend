@@ -3,6 +3,8 @@
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\AdminController;
 use App\Http\Controllers\Admin\CategoryController;
+use App\Http\Controllers\Admin\SliderController;
+use App\Http\Controllers\Admin\ProductListController;
 
 Route::get('/', function () {
     return view('welcome');
@@ -44,4 +46,22 @@ Route::prefix('subcategory')->group(function(){
     Route::get('/edit/{id}',[CategoryController::class,'EditSubCategory'])->name('subcategory.edit');
     Route::post('/update',[CategoryController::class,'UpdateSubCategory'])->name('subcategory.update');
     Route::get('/delete/{id}',[CategoryController::class,'DeleteSubCategory'])->name('subcategory.delete');
+});
+
+Route::prefix('slider')->group(function(){
+    Route::get('/all',[SliderController::class,'GetAllSlider'])->name('all.slider');
+    Route::get('/add',[SliderController::class,'AddSlider'])->name('add.slider');
+    Route::post('/store',[SliderController::class,'StoreSlider'])->name('slider.store');
+    Route::get('/edit/{id}',[SliderController::class,'EditSlider'])->name('slider.edit');
+    Route::post('/update',[SliderController::class,'UpdateSlider'])->name('slider.update');
+    Route::get('/delete/{id}',[SliderController::class,'DeleteSlider'])->name('slider.delete');
+});
+
+Route::prefix('product')->group(function(){
+    Route::get('/all',[ProductListController::class,'GetAllProduct'])->name('all.product');
+    Route::get('/add',[ProductListController::class,'AddSlider'])->name('add.product');
+    Route::post('/store',[ProductListController::class,'StoreSlider'])->name('slider.store');
+    Route::get('/edit/{id}',[ProductListController::class,'EditSlider'])->name('slider.edit');
+    Route::post('/update',[ProductListController::class,'UpdateSlider'])->name('slider.update');
+    Route::get('/delete/{id}',[ProductListController::class,'DeleteSlider'])->name('slider.delete');
 });

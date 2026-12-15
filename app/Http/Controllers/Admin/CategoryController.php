@@ -59,7 +59,7 @@ class CategoryController extends Controller
         ]);
 
         $notification = array(
-            'message' => 'Category Inderted Successfully',
+            'message' => 'Category Inserted Successfully',
             'alert-type' => 'success'
         );
         return redirect()->route('all.category')->with($notification);

@@ -44,4 +44,11 @@ class ProductListController extends Controller
         $productlist = ProductList::where('subcategory',$subcategory)->orderBy('id','desc')->limit(6)->get();
         return $productlist;
     }
+
+/////////////////////////////// Product List methods backend ////////////////////////////
+    public function GetAllProduct()
+    {
+        $products = ProductList::latest()->get();
+        return view('backend.product.product_all',compact('products'));
+    }
 }
