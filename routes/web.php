@@ -60,7 +60,7 @@ Route::prefix('slider')->group(function(){
 Route::prefix('product')->group(function(){
     Route::get('/all',[ProductListController::class,'GetAllProduct'])->name('all.product');
     Route::get('/add',[ProductListController::class,'AddProduct'])->name('add.product');
-    Route::post('/store',[ProductListController::class,'StoreSlider'])->name('slider.store');
+    Route::post('/store',[ProductListController::class,'StoreProduct'])->name('product.store');
     Route::get('/edit/{id}',[ProductListController::class,'EditSlider'])->name('slider.edit');
     Route::post('/update',[ProductListController::class,'UpdateSlider'])->name('slider.update');
     Route::get('/delete/{id}',[ProductListController::class,'DeleteSlider'])->name('slider.delete');
