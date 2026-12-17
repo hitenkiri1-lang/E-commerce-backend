@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\Admin\ContactController;
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\AdminController;
 use App\Http\Controllers\Admin\CategoryController;
@@ -65,3 +66,6 @@ Route::prefix('product')->group(function(){
     Route::post('/update',[ProductListController::class,'UpdateProduct'])->name('product.update');
     Route::get('/delete/{id}',[ProductListController::class,'DeleteProduct'])->name('product.delete');
 });
+/////////////////////// contact message route ///////////////////////////////////////////
+Route::get('/all/message',[ContactController::class,'GetAllMessage'])->name('contact.message');
+Route::get('/message/delete/{id}',[ContactController::class,'DeleteMessage'])->name('message.delete');
