@@ -36,4 +36,21 @@ class ReviewController extends Controller
 
         return $result;
     }
+
+    public function GetAllReview()
+    {
+        $review = ProductReview::latest()->get();
+        return view('backend.review.review_all', compact('review'));
+    }
+
+    public function DeleteReview($id)
+    {
+        ProductReview::findOrFail($id)->delete();
+
+        $notification = array(
+            'message' => 'Message deleted Successfully',
+            'alert-type' => 'success'
+        );
+        return redirect()->back()->with($notification);
+    }
 }

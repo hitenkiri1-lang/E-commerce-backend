@@ -6,6 +6,8 @@ use App\Http\Controllers\AdminController;
 use App\Http\Controllers\Admin\CategoryController;
 use App\Http\Controllers\Admin\SliderController;
 use App\Http\Controllers\Admin\ProductListController;
+use App\Http\Controllers\Admin\ReviewController;
+use App\Http\Controllers\Admin\SiteInfoController;
 
 Route::get('/', function () {
     return view('welcome');
@@ -69,3 +71,11 @@ Route::prefix('product')->group(function(){
 /////////////////////// contact message route ///////////////////////////////////////////
 Route::get('/all/message',[ContactController::class,'GetAllMessage'])->name('contact.message');
 Route::get('/message/delete/{id}',[ContactController::class,'DeleteMessage'])->name('message.delete');
+
+/////////////////////// prodcu review route ///////////////////////////////////////////
+Route::get('/all/review',[ReviewController::class,'GetAllReview'])->name('all.review');
+Route::get('/review/delete/{id}',[ReviewController::class,'DeleteReview'])->name('review.delete');
+
+/////////////////////// Site data route ///////////////////////////////////////////
+Route::get('/getsie/info',[SiteInfoController::class,'GetSiteInfo'])->name('getsite.info');
+Route::post('/update/siteinfo',[SiteInfoController::class,'UpdateSiteInfo'])->name('update.siteinfo');
