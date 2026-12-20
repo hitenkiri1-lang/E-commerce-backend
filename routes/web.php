@@ -8,6 +8,8 @@ use App\Http\Controllers\Admin\SliderController;
 use App\Http\Controllers\Admin\ProductListController;
 use App\Http\Controllers\Admin\ReviewController;
 use App\Http\Controllers\Admin\SiteInfoController;
+use App\Http\Controllers\Admin\ProductCartController;
+
 
 Route::get('/', function () {
     return view('welcome');
@@ -79,3 +81,12 @@ Route::get('/review/delete/{id}',[ReviewController::class,'DeleteReview'])->name
 /////////////////////// Site data route ///////////////////////////////////////////
 Route::get('/getsie/info',[SiteInfoController::class,'GetSiteInfo'])->name('getsite.info');
 Route::post('/update/siteinfo',[SiteInfoController::class,'UpdateSiteInfo'])->name('update.siteinfo');
+
+Route::prefix('order')->group(function(){
+    Route::get('/pending',[ProductCartController::class,'PendingOrder'])->name('pending.order');
+    Route::get('/processing',[ProductCartController::class,'ProcessingOrder'])->name('processing.order');
+    Route::get('/complete',[ProductCartController::class,'CompleteOrder'])->name('complete.order');
+    Route::get('/details/{id}',[ProductCartController::class,'OrderDetails'])->name('order.details');
+    Route::get('/status/processing/{id}',[ProductCartController::class,'PendingToProcessing'])->name('pending.processing');
+    Route::get('/status/Complete/{id}',[ProductCartController::class,'ProcessingToComplete'])->name('processing.complete');
+});
