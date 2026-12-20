@@ -16,7 +16,7 @@ class ProductListController extends Controller
     public function ProductListByRemark(Request $request)
     {
         $remark = $request->remark;
-        $productList = ProductList::where('remark', $remark)->limit(8)->get();
+        $productList = ProductList::where('remark', $remark)->limit(12)->get();
         return $productList;
     }
 
