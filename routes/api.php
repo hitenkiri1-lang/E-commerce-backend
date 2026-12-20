@@ -114,7 +114,7 @@ Route::get('/cartitemminus/{id}/{quantity}/{price}',[ProductCartController::clas
 //cart order route
 Route::post('/cartorder',[ProductCartController::class,'CartOrder']);
 
-Route::get('/orderlistbyuser/{email}',[ProductCartController::class,'OrderListByUser']);
+Route::get('/orderlistbyuser', [ProductCartController::class, 'OrderListByUser'])->middleware('auth:api');
 
 //post product route
 Route::post('/postreview',[ReviewController::class,'PostReview']);

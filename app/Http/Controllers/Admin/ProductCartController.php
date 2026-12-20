@@ -186,7 +186,7 @@ public function CartItemMinus(Request $request)
 
     public function OrderListByUser(Request $request)
     {
-        $email = $request->email;
+        $email = $request->user()->email;
         $result = CartOrder::where('email', $email)->orderBy('id', 'DESC')->get();
         return $result;
     }
